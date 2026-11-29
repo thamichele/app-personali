@@ -32,18 +32,29 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q aapt dalvik-exchange zipalign apksigner
 
+      # i jar non cambiano mai (versioni fisse): in cache per non scaricarli a ogni giro
+      - name: Cache Android API jars
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/android-jars
+          key: android-jars-15-13954326-13-9030017
+
       - name: Download Android API jars
         run: |
+          mkdir -p "$RUNNER_TEMP/android-jars" && cd "$RUNNER_TEMP/android-jars"
+          # Maven Central a volte risponde 429 (troppe richieste): si riprova, e la cache sopra lo evita quasi sempre
+          M=https://repo1.maven.org/maven2/org/robolectric/android-all
+          for j in 15-robolectric-13954326 13-robolectric-9030017; do
+            [ -s "android-all-$j.jar" ] || curl -sSfLO --retry 6 --retry-all-errors --retry-max-time 300 "$M/$j/android-all-$j.jar"
+          done
           cd "$RUNNER_TEMP"
-          curl -sSfLO https://repo1.maven.org/maven2/org/robolectric/android-all/15-robolectric-13954326/android-all-15-robolectric-13954326.jar
-          curl -sSfLO https://repo1.maven.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
-          unzip -q android-all-13-robolectric-9030017.jar resources.arsc AndroidManifest.xml
+          unzip -q android-jars/android-all-13-robolectric-9030017.jar resources.arsc AndroidManifest.xml
           zip -q android-res-33.zip resources.arsc AndroidManifest.xml
 
       # firmato con una chiave usa e getta: serve solo a verificare che il codice compili
       - name: Build test APK
         run: |
-          export ANDROID_CLASSES="$RUNNER_TEMP/android-all-15-robolectric-13954326.jar"
+          export ANDROID_CLASSES="$RUNNER_TEMP/android-jars/android-all-15-robolectric-13954326.jar"
           export ANDROID_RES="$RUNNER_TEMP/android-res-33.zip"
           export KEYSTORE="$RUNNER_TEMP/test.jks" KS_PASS="$(openssl rand -hex 16)"
           ./build.sh ${{ matrix.app }}
@@ -189,19 +200,31 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" install --quiet fdroidserver
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
+      # i jar non cambiano mai (versioni fisse): in cache per non scaricarli a ogni giro
+      - name: Cache Android API jars
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/android-jars
+          key: android-jars-15-13954326-13-9030017
+
       - name: Download Android API jars
         if: steps.secrets.outputs.ready == 'true'
         run: |
+          mkdir -p "$RUNNER_TEMP/android-jars" && cd "$RUNNER_TEMP/android-jars"
+          # Maven Central a volte risponde 429 (troppe richieste): si riprova, e la cache sopra lo evita quasi sempre
+          M=https://repo1.maven.org/maven2/org/robolectric/android-all
+          for j in 15-robolectric-13954326 13-robolectric-9030017; do
+            [ -s "android-all-$j.jar" ] || curl -sSfLO --retry 6 --retry-all-errors --retry-max-time 300 "$M/$j/android-all-$j.jar"
+          done
           cd "$RUNNER_TEMP"
-          curl -sSfLO https://repo1.maven.org/maven2/org/robolectric/android-all/15-robolectric-13954326/android-all-15-robolectric-13954326.jar
-          curl -sSfLO https://repo1.maven.org/maven2/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar
-          unzip -q android-all-13-robolectric-9030017.jar resources.arsc AndroidManifest.xml
+          unzip -q android-jars/android-all-13-robolectric-9030017.jar resources.arsc AndroidManifest.xml
           zip -q android-res-33.zip resources.arsc AndroidManifest.xml
 
       - name: Build and release new versions
         if: steps.secrets.outputs.ready == 'true'
         run: |
-          export ANDROID_CLASSES="$RUNNER_TEMP/android-all-15-robolectric-13954326.jar"
+          export ANDROID_CLASSES="$RUNNER_TEMP/android-jars/android-all-15-robolectric-13954326.jar"
           export ANDROID_RES="$RUNNER_TEMP/android-res-33.zip"
           export KEYSTORE="$RUNNER_TEMP/release.p12" KS_PASS="$RELEASE_KEYSTORE_PASSWORD" KS_ALIAS=app
           echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
