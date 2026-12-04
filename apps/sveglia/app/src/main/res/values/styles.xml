@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- tema scuro del kit "Arancio UI"; il colore principale scelto nelle impostazioni è applicato da Ui.apply -->
+    <!-- kit "Arancio UI": tema scuro e chiaro; Ui.apply sceglie quello giusto e applica la marca scelta.
+         Font di sistema, come chiede il kit (§12.8). -->
     <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
-        <item name="android:colorAccent">#FFD96D00</item>
-        <item name="android:colorControlNormal">#FFA39E95</item>
-        <item name="android:textColorPrimary">#FFEDEAE3</item>
-        <item name="android:textColorSecondary">#FFA39E95</item>
-        <item name="android:fontFamily">@font/jbmono</item>
+        <item name="android:colorAccent">#FFFF7A4D</item>
+        <item name="android:colorControlNormal">#FF8A7D76</item>
+        <item name="android:textColorPrimary">#FFF6F1EE</item>
+        <item name="android:textColorSecondary">#FFB9ACA4</item>
+    </style>
+
+    <style name="AppTheme.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="android:colorAccent">#FFD63A05</item>
+        <item name="android:colorControlNormal">#FF8B7D75</item>
+        <item name="android:textColorPrimary">#FF1A1512</item>
+        <item name="android:textColorSecondary">#FF5C5049</item>
     </style>
 
     <!-- selettore dell'orario a rotella -->
