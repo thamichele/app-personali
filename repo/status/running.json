@@ -8,10 +8,10 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1796297730775,
+  "endTimestamp": 1796370988085,
   "failedBuilds": {},
   "fdroiddata": {
-    "commitId": "cbb5299712ad829b1a9c15f7f4edb11435d5babc",
+    "commitId": "18f986d8dbac9d8d20f2cf01e7b686a7b250b2fe",
     "isDirty": false,
     "modifiedFiles": [],
     "untrackedFiles": [
@@ -43,17 +43,17 @@
     "it.michele.wgswitch"
   ],
   "stages": {
-    "archive_old_apks archive": 1796297725359,
-    "delete_disabled_builds": 1796297708785,
-    "index.make archive": 1796297725360,
-    "index.make repo": 1796297728448,
-    "prepare_apps archive": 1796297725360,
-    "prepare_apps repo": 1796297728447,
-    "process_apks": 1796297708786,
-    "read_added_date_from_all_apks": 1796297725359,
-    "remove_apks": 1796297715087,
-    "scan_repo_files": 1796297715086
+    "archive_old_apks archive": 1796370982816,
+    "delete_disabled_builds": 1796370967550,
+    "index.make archive": 1796370982817,
+    "index.make repo": 1796370985759,
+    "prepare_apps archive": 1796370982817,
+    "prepare_apps repo": 1796370985758,
+    "process_apks": 1796370967550,
+    "read_added_date_from_all_apks": 1796370982816,
+    "remove_apks": 1796370972834,
+    "scan_repo_files": 1796370972833
   },
-  "startTimestamp": 1796297707000,
+  "startTimestamp": 1796370966000,
   "subcommand": "update"
 }
