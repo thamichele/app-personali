@@ -39,17 +39,9 @@ public class EditActivity extends Activity {
         isNew = alarm == null;
         if (isNew) alarm = new Alarm();
 
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFitsSystemWindows(true);
-        scroll.setBackgroundColor(Ui.BG);
         LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        int pad = Ui.dp(this, 16);
-        root.setPadding(pad, Ui.dp(this, 12), pad, pad * 2);
-        scroll.addView(root);
-        setContentView(scroll);
-
-        root.addView(Ui.header(this, isNew ? "Nuova sveglia" : "Modifica sveglia", true));
+        setContentView(Ui.screen(this, Ui.appBar(this, isNew ? "Nuova sveglia" : "Modifica sveglia", true),
+                Ui.scroller(this, root, 16)));
 
         LinearLayout timeCard = Ui.card(this);
         picker = new TimePicker(this, null, 0, R.style.WheelTimePicker);
@@ -57,10 +49,10 @@ public class EditActivity extends Activity {
         picker.setHour(alarm.hour);
         picker.setMinute(alarm.minute);
         timeCard.addView(picker, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(timeCard, Ui.matchWrap(this, 12));
+        root.addView(timeCard);
 
         LinearLayout card = Ui.card(this);
-        root.addView(card, Ui.matchWrap(this, 12));
+        root.addView(card, Ui.matchWrap(this, 16));
 
         card.addView(Ui.section(this, "Ripeti"));
         LinearLayout days = new LinearLayout(this);
@@ -68,6 +60,7 @@ public class EditActivity extends Activity {
             final int day = i;
             TextView d = Ui.text(this, Alarm.DAY_LETTERS[i], 15, Ui.TEXT, true);
             d.setGravity(Gravity.CENTER);
+            d.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             d.setContentDescription(Alarm.DAY_LETTERS[i]);
             d.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 alarm.days ^= 1 << day;
@@ -75,21 +68,21 @@ public class EditActivity extends Activity {
             }});
             dayViews[i] = d;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 44), 1);
-            lp.setMargins(i == 0 ? 0 : Ui.dp(this, 3), 0, i == 6 ? 0 : Ui.dp(this, 3), 0);
+            lp.setMargins(i == 0 ? 0 : Ui.dp(this, 2), 0, i == 6 ? 0 : Ui.dp(this, 2), 0);
             days.addView(d, lp);
         }
-        card.addView(days, Ui.matchWrap(this, 10));
+        card.addView(days, Ui.matchWrap(this, 8));
         refreshDays();
 
-        card.addView(fieldLabel("Nome sveglia"), Ui.matchWrap(this, 20));
+        card.addView(fieldLabel("Nome sveglia"), Ui.matchWrap(this, 24));
         label = Ui.field(this, "Es. Lavoro");
         label.setText(alarm.label);
-        card.addView(label, Ui.matchWrap(this, 6));
+        card.addView(label, Ui.fieldParams(this, 8));
 
         card.addView(fieldLabel("Suono sveglia"), Ui.matchWrap(this, 16));
         sound = Ui.select(this, "");
         sound.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { chooseSound(); }});
-        card.addView(sound, Ui.matchWrap(this, 6));
+        card.addView(sound, Ui.matchWrap(this, 8));
         whatLabel = fieldLabel("Cosa riprodurre");
         card.addView(whatLabel, Ui.matchWrap(this, 16));
         what = Ui.select(this, "");
@@ -97,10 +90,10 @@ public class EditActivity extends Activity {
             startActivityForResult(new Intent(EditActivity.this, BrowseActivity.class)
                     .putExtra(BrowseActivity.EXTRA_PKG, alarm.app), REQ_BROWSE);
         }});
-        card.addView(what, Ui.matchWrap(this, 6));
+        card.addView(what, Ui.matchWrap(this, 8));
         refreshSound();
         card.addView(Ui.text(this, "Con un'app musicale la sveglia apre l'app e avvia quello che hai scelto. "
-                + "Se dopo 20 secondi non suona niente parte la suoneria di sistema.", 13, Ui.OFF, false), Ui.matchWrap(this, 12));
+                + "Se dopo 20 secondi non suona niente parte la suoneria di sistema.", 14, Ui.TEXT_3, false), Ui.matchWrap(this, 16));
 
         LinearLayout buttons = new LinearLayout(this);
         TextView cancel = Ui.button(this, "Annulla", Ui.SECONDARY);
@@ -115,10 +108,9 @@ public class EditActivity extends Activity {
         LinearLayout.LayoutParams slp = Ui.weight(this, 0);
         slp.leftMargin = Ui.dp(this, 8);
         buttons.addView(save, slp);
-        root.addView(buttons, Ui.matchWrap(this, 20));
+        root.addView(buttons, Ui.matchWrap(this, 24));
 
         TextView test = Ui.button(this, "Salva e prova tra 10 secondi", Ui.GHOST);
-        test.setTextColor(Ui.ACCENT_TEXT);
         test.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
             save();
             Scheduler.test(EditActivity.this, alarm.id, System.currentTimeMillis() + 10_000);
@@ -129,7 +121,7 @@ public class EditActivity extends Activity {
 
         if (!isNew) {
             TextView delete = Ui.button(this, "Elimina sveglia", Ui.DANGER_BTN);
-            Ui.leading(delete, R.drawable.ic_trash, Ui.DANGER, 18);
+            Ui.leading(delete, R.drawable.ic_trash, Ui.ON_ERR, 18);
             delete.setGravity(Gravity.CENTER);
             delete.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 Ui.confirm(EditActivity.this, "Eliminare la sveglia?", "La sveglia delle " + alarm.time() + " verrà eliminata.",
@@ -144,7 +136,7 @@ public class EditActivity extends Activity {
     }
 
     private TextView fieldLabel(String s) {
-        return Ui.text(this, s, 13, Ui.TEXT, true);
+        return Ui.text(this, s, 13, Ui.TEXT_2, true);
     }
 
     private void save() {
@@ -157,14 +149,15 @@ public class EditActivity extends Activity {
         Scheduler.scheduleAll(this);
     }
 
-    /** Giorni scelti: fondo tenue, bordo e testo del colore principale. */
+    /** Giorni come pillole: scelto = pieno di marca col suo testo, non scelto = superficie 2 col bordo. */
     private void refreshDays() {
         for (int i = 0; i < 7; i++) {
             boolean on = alarm.hasDay(i);
-            dayViews[i].setTextColor(on ? Ui.ACCENT_TEXT : Ui.OFF);
-            dayViews[i].setBackground(Ui.touch(this, on ? Ui.box(this, Ui.ACCENT_DEEP, Ui.ACCENT_BORDER, 4)
-                    : Ui.box(this, Ui.RAISED, Ui.CONTROL, 4), 4));
+            dayViews[i].setTextColor(on ? Ui.ON_SOLID : Ui.TEXT_2);
+            dayViews[i].setBackground(Ui.touch(this, on ? Ui.box(this, Ui.SOLID, 0, 999)
+                    : Ui.box(this, Ui.SURFACE_2, Ui.LINE, 999), 999));
             dayViews[i].setSelected(on);
+            dayViews[i].setContentDescription(Alarm.DAY_LETTERS[i] + (on ? ", attivo" : ""));
         }
     }
 
@@ -178,11 +171,13 @@ public class EditActivity extends Activity {
         for (int i = 0; i <= apps.size(); i++) {
             final String app = i == 0 ? "" : apps.get(i - 1).pkg;
             boolean on = app.equals(alarm.app);
-            TextView t = Ui.text(this, i == 0 ? "Suoneria di sistema" : apps.get(i - 1).label, 15, on ? Ui.ACCENT_TEXT : Ui.TEXT, on);
-            t.setMinHeight(Ui.dp(this, 48));
-            t.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
-            Ui.leading(t, i == 0 ? R.drawable.ic_bell : R.drawable.ic_music, on ? Ui.ACCENT_TEXT : Ui.OFF, 18);
-            t.setBackground(Ui.touch(this, on ? Ui.box(this, Ui.ACCENT_DEEP, 0, 4) : new android.graphics.drawable.ColorDrawable(0), 4));
+            TextView t = Ui.text(this, i == 0 ? "Suoneria di sistema" : apps.get(i - 1).label, 16, on ? Ui.INK_STRONG : Ui.TEXT, on);
+            t.setMinHeight(Ui.dp(this, 56));
+            t.setPadding(Ui.dp(this, 14), 0, Ui.dp(this, 14), 0);
+            t.setSingleLine();
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            Ui.leading(t, i == 0 ? R.drawable.ic_bell : R.drawable.ic_music, on ? Ui.INK_STRONG : Ui.TEXT_3, 20);
+            t.setBackground(Ui.touch(this, on ? Ui.box(this, Ui.SOFT_BG, Ui.SOFT_LINE, 14) : new android.graphics.drawable.ColorDrawable(0), 14));
             t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 if (!app.equals(alarm.app)) {
                     alarm.app = app;
@@ -191,7 +186,7 @@ public class EditActivity extends Activity {
                 refreshSound();
                 d.dismiss();
             }});
-            list.addView(t, Ui.matchWrap(this, i == 0 ? 0 : 2));
+            list.addView(t, Ui.matchWrap(this, i == 0 ? 0 : 4));
         }
         d.show();
     }

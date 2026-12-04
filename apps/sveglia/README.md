@@ -31,7 +31,9 @@ sistema oppure avviare un'app musicale.
 - L'app non usa internet e chiede solo i permessi per sveglie, notifiche e riproduzione.
 
 ## Aspetto
-Segue il kit "Arancio UI" comune alle mie app: grigi caldi, carattere JetBrains Mono (licenza OFL, in
-`assets/JetBrainsMono-OFL.txt`, incluso ridotto ai caratteri latini), pulsanti con raggio 4, card con raggio 12 e
-icone a tratto. Icona dell'app secondo la specifica "Icone delle app": fondo scuro #1C1B1A, sveglia a tratto
-arancio nel 76% centrale (72% nell'icona adattiva, con variante monocromatica per le icone a tema). Il colore principale (arancio, viola, rosso, giallo, blu, verde) si sceglie nelle Impostazioni.
+Segue il kit "Arancio UI" comune alle mie app (direttive UI, tema #fe4c10): tema chiaro e scuro (Sistema, Chiaro o
+Scuro nelle Impostazioni), sei colori di marca (arancio, viola, rosso, giallo, blu, verde) con i contrasti del kit,
+font di sistema, app bar alta 56 col contenuto sempre a 16 dalla barra, pulsanti alti almeno 48 col testo centrato
+(raggio 10), schede raggio 20, finestre raggio 28, FAB 56 con raggio 20 e la sfumatura del colore di marca.
+Icona dell'app: fondo scuro #12100F, sveglia a tratto #FE4C10 nel 76% centrale (72% nell'icona adattiva, con
+variante monocromatica per le icone a tema).

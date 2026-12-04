@@ -19,7 +19,6 @@ import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,7 +29,7 @@ import java.util.List;
 public class MainActivity extends Activity {
     private Store store;
     private LinearLayout root;
-    private int theme;
+    private String key;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
         @Override
@@ -45,25 +44,22 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         store = new Store(this);
         Ui.apply(this);
-        theme = store.theme();
-        FrameLayout frame = new FrameLayout(this);
-        frame.setFitsSystemWindows(true);
-        frame.setBackgroundColor(Ui.BG);
-        ScrollView scroll = new ScrollView(this);
+        key = Ui.key(this);
+        LinearLayout bar = Ui.appBar(this, "Sveglie", false);
+        Ui.barAction(bar, R.drawable.ic_settings, "Impostazioni", new View.OnClickListener() { @Override public void onClick(View v) {
+            startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+        }});
         root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        int pad = Ui.dp(this, 16);
-        root.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 104));
-        scroll.addView(root);
-        frame.addView(scroll);
+        // spazio del FAB in fondo: 56 + 16 di margine (§12.5), così non copre mai l'ultima sveglia
+        FrameLayout frame = Ui.screen(this, bar, Ui.scroller(this, root, 72));
 
-        ImageView add = Ui.iconButton(this, R.drawable.ic_add, "Aggiungi sveglia", true);
-        add.setElevation(Ui.dp(this, 6));
+        ImageView add = Ui.fab(this, R.drawable.ic_add, "Aggiungi sveglia");
         add.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
             startActivity(new Intent(MainActivity.this, EditActivity.class));
         }});
+        int pad = Ui.dp(this, 16);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Ui.dp(this, 56), Ui.dp(this, 56), Gravity.BOTTOM | Gravity.END);
-        lp.setMargins(pad, pad, pad, Ui.dp(this, 24));
+        lp.setMargins(pad, pad, pad, pad);
         frame.addView(add, lp);
         setContentView(frame);
     }
@@ -71,8 +67,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (store.theme() != theme) {
-            recreate(); // colore principale cambiato nelle impostazioni
+        if (!Ui.key(this).equals(key)) {
+            recreate(); // tema o colore cambiati nelle impostazioni
             return;
         }
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -96,20 +92,12 @@ public class MainActivity extends Activity {
 
     private void build() {
         root.removeAllViews();
-        LinearLayout header = Ui.header(this, "Sveglie", false);
-        ImageView settings = Ui.iconButton(this, R.drawable.ic_settings, "Impostazioni", false);
-        settings.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-            startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-        }});
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44));
-        slp.rightMargin = -Ui.dp(this, 10);
-        header.addView(settings, slp);
-        root.addView(header);
-
+        // prossima sveglia: numero grande come titolo, data sotto in secondario
         long next = Scheduler.nextAny(this);
-        root.addView(Ui.text(this, next == 0 ? "Tutte le sveglie sono disattivate" : Ui.until(next), 17, Ui.TEXT, false),
-                Ui.matchWrap(this, 8));
-        if (next != 0) root.addView(Ui.text(this, Ui.date(next) + " · " + Ui.time(next), 13, Ui.OFF, false), Ui.matchWrap(this, 2));
+        TextView when = Ui.text(this, next == 0 ? "Tutte le sveglie sono disattivate" : Ui.until(next), 24, Ui.TEXT, 650);
+        when.setLetterSpacing(-0.01f);
+        root.addView(when);
+        if (next != 0) root.addView(Ui.text(this, Ui.date(next) + " · " + Ui.time(next), 14, Ui.TEXT_2, false), Ui.matchWrap(this, 4));
 
         buildWarnings();
 
@@ -118,43 +106,50 @@ public class MainActivity extends Activity {
             LinearLayout empty = Ui.card(this);
             empty.setGravity(Gravity.CENTER_HORIZONTAL);
             empty.setPadding(Ui.dp(this, 16), Ui.dp(this, 32), Ui.dp(this, 16), Ui.dp(this, 32));
-            empty.addView(Ui.text(this, "Nessuna sveglia", 15, Ui.TEXT, true));
-            empty.addView(Ui.text(this, "Tocca + per aggiungerne una.", 13, Ui.OFF, false), Ui.matchWrap(this, 4));
+            empty.addView(Ui.text(this, "Nessuna sveglia", 16, Ui.TEXT, true));
+            empty.addView(Ui.text(this, "Tocca + per aggiungerne una.", 14, Ui.TEXT_2, false), Ui.matchWrap(this, 4));
             for (int i = 0; i < empty.getChildCount(); i++) ((TextView) empty.getChildAt(i)).setGravity(Gravity.CENTER);
             root.addView(empty, Ui.matchWrap(this, 24));
             return;
         }
         root.addView(Ui.section(this, alarms.size() == 1 ? "1 sveglia" : alarms.size() + " sveglie"), Ui.matchWrap(this, 24));
-        for (Alarm a : alarms) root.addView(row(a), Ui.matchWrap(this, 8));
+        for (int i = 0; i < alarms.size(); i++) root.addView(row(alarms.get(i)), Ui.matchWrap(this, i == 0 ? 8 : 12));
     }
 
+    /** Scheda della sveglia: nome, orario grande a cifre fisse, giorni e musica; interruttore a destra. */
     private View row(final Alarm a) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(Ui.touch(this, Ui.box(this, Ui.PANEL, Ui.BORDER, 12), 12));
-        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14));
+        row.setBackground(Ui.touch(this, Ui.box(this, Ui.SURFACE, Ui.LINE, 20), 20));
+        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16));
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
-        int color = a.enabled ? Ui.TEXT : Ui.OFF;
-        if (!a.label.isEmpty()) left.addView(Ui.text(this, a.label, 13, Ui.OFF, false));
-        TextView time = Ui.text(this, a.time(), 44, color, true);
+        int color = a.enabled ? Ui.TEXT : Ui.TEXT_3;
+        if (!a.label.isEmpty()) {
+            TextView label = Ui.text(this, a.label, 14, a.enabled ? Ui.TEXT_2 : Ui.TEXT_3, 600);
+            label.setSingleLine();
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            left.addView(label);
+        }
+        TextView time = Ui.text(this, a.time(), 48, color, 700);
         time.setLetterSpacing(-0.02f);
+        time.setFontFeatureSettings("tnum");
         time.setIncludeFontPadding(false);
         left.addView(time, Ui.matchWrap(this, 2));
-        left.addView(days(a), Ui.matchWrap(this, 6));
+        left.addView(days(a), Ui.matchWrap(this, 8));
         if (!a.app.isEmpty()) {
-            TextView music = Ui.text(this, Music.label(this, a.app) + " · " + a.what(), 13, Ui.OFF, false);
+            TextView music = Ui.text(this, Music.label(this, a.app) + " · " + a.what(), 14, Ui.TEXT_3, false);
             music.setSingleLine();
             music.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            Ui.leading(music, R.drawable.ic_music, Ui.OFF, 16);
-            left.addView(music, Ui.matchWrap(this, 6));
+            Ui.leading(music, R.drawable.ic_music, Ui.TEXT_3, 16);
+            left.addView(music, Ui.matchWrap(this, 8));
         }
-        row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        llp.rightMargin = Ui.dp(this, 8);
+        row.addView(left, llp);
 
         Switch on = new Switch(this);
         on.setChecked(a.enabled);
-        on.setScaleX(1.2f);
-        on.setScaleY(1.2f);
         on.setContentDescription("Attiva sveglia delle " + a.time());
         Ui.tint(on);
         on.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { @Override public void onCheckedChanged(CompoundButton b, boolean checked) {
@@ -189,13 +184,14 @@ public class MainActivity extends Activity {
     /** "L M M G V S D" con i giorni attivi nel colore principale, oppure la data per le sveglie singole. */
     private View days(Alarm a) {
         if (!a.repeats()) {
-            return Ui.text(this, Ui.date(a.next(System.currentTimeMillis())), 13, Ui.OFF, false);
+            return Ui.text(this, Ui.date(a.next(System.currentTimeMillis())), 14, Ui.TEXT_2, false);
         }
         LinearLayout row = new LinearLayout(this);
         for (int i = 0; i < 7; i++) {
             boolean on = a.hasDay(i);
-            int color = on ? (a.enabled ? Ui.ACCENT_TEXT : Ui.TEXT) : 0xFF77726A;
-            TextView d = Ui.text(this, Alarm.DAY_LETTERS[i], 13, color, on);
+            // giorno attivo: testo di marca e peso; spento: terziario (stato dato anche dal peso, non dal solo colore)
+            int color = on ? (a.enabled ? Ui.INK : Ui.TEXT_2) : Ui.alpha(Ui.TEXT_3, 0.6f);
+            TextView d = Ui.text(this, Alarm.DAY_LETTERS[i], 14, color, on ? 700 : 400);
             d.setPadding(0, 0, Ui.dp(this, 10), 0);
             row.addView(d);
         }

@@ -26,6 +26,7 @@ public class RingActivity extends Activity {
         setTurnScreenOn(true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         Ui.apply(this);
+        getWindow().setStatusBarColor(Ui.BG); // qui non c'è app bar: barra di stato come lo sfondo
         Alarm a = RingService.current;
         if (a == null) {
             finish();
@@ -42,14 +43,21 @@ public class RingActivity extends Activity {
         root.setPadding(pad, Ui.dp(this, 96), pad, pad * 2);
 
         String now = new SimpleDateFormat("HH:mm", Locale.ITALY).format(new Date());
-        TextView clock = Ui.text(this, now, 88, Ui.TEXT, true);
-        clock.setLetterSpacing(-0.03f);
+        TextView clock = Ui.text(this, now, 88, Ui.TEXT, 700);
+        clock.setLetterSpacing(-0.035f);
+        clock.setFontFeatureSettings("tnum");
         root.addView(clock);
-        root.addView(Ui.text(this, Ui.date(System.currentTimeMillis()), 15, Ui.OFF, false));
-        if (!a.label.isEmpty()) root.addView(Ui.text(this, a.label, 20, Ui.ACCENT_TEXT, true), top(Ui.dp(this, 32)));
+        root.addView(Ui.text(this, Ui.date(System.currentTimeMillis()), 16, Ui.TEXT_2, false));
+        if (!a.label.isEmpty()) {
+            TextView label = Ui.text(this, a.label, 24, Ui.INK, 650);
+            label.setGravity(Gravity.CENTER);
+            root.addView(label, top(Ui.dp(this, 32)));
+        }
         if (!a.app.isEmpty()) {
-            TextView music = Ui.text(this, Music.label(this, a.app) + " · " + a.what(), 15, Ui.OFF, false);
-            Ui.leading(music, R.drawable.ic_music, Ui.OFF, 18);
+            TextView music = Ui.text(this, Music.label(this, a.app) + " · " + a.what(), 16, Ui.TEXT_2, false);
+            music.setMaxLines(2);
+            music.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            Ui.leading(music, R.drawable.ic_music, Ui.TEXT_3, 18);
             root.addView(music, top(Ui.dp(this, 12)));
         }
 
@@ -58,14 +66,18 @@ public class RingActivity extends Activity {
 
         int snooze = new Store(this).snoozeMinutes();
         TextView snoozeBtn = Ui.button(this, "Posticipa " + snooze + " min", Ui.SECONDARY);
-        snoozeBtn.setTextSize(18);
+        snoozeBtn.setMinHeight(Ui.dp(this, 64));
+        snoozeBtn.setTextSize(17);
         snoozeBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { send(RingService.ACTION_SNOOZE); }});
         root.addView(snoozeBtn, wide());
         TextView stop = Ui.button(this, "Ferma", Ui.PRIMARY);
-        stop.setTextSize(18);
+        stop.setMinHeight(Ui.dp(this, 64));
+        stop.setTextSize(17);
+        stop.setElevation(Ui.dp(this, 6));
+        stop.setOutlineSpotShadowColor(Ui.BRAND);
         stop.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { send(RingService.ACTION_STOP); }});
         LinearLayout.LayoutParams lp = wide();
-        lp.topMargin = Ui.dp(this, 12);
+        lp.topMargin = Ui.dp(this, 16);
         root.addView(stop, lp);
         setContentView(root);
 
@@ -118,6 +130,8 @@ public class RingActivity extends Activity {
     }
 
     private LinearLayout.LayoutParams wide() {
-        return new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(this, 64));
+        // pulsanti grandi (btn--lg) e più alti del minimo: si premono appena svegli
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        return lp;
     }
 }
