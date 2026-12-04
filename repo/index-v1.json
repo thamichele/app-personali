@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1796370985000,
+    "timestamp": 1796395175000,
     "version": 20002,
     "name": "App personali",
     "icon": "icon.png",
@@ -51,7 +51,7 @@
         "Time",
         "Multimedia"
       ],
-      "suggestedVersionCode": "10401",
+      "suggestedVersionCode": "10500",
       "description": "Sveglie multiple con giorni della settimana, nome e posticipo, con un aspetto ispirato all'orologio Samsung.\n\nOgni sveglia pu\u00f2 suonare con la suoneria di sistema oppure avviare un'app musicale, per esempio\nWebRadioDroid (riprende l'ultima stazione) o Qobuz. Se l'app non parte, suona la suoneria di sistema.",
       "issueTracker": "https://github.com/thamichele/app-personali/issues",
       "license": "Proprietary",
@@ -59,9 +59,9 @@
       "sourceCode": "https://github.com/thamichele/app-personali/tree/main/apps/sveglia",
       "summary": "Sveglie multiple che suonano con la tua app musicale preferita",
       "added": 1793433059000,
-      "icon": "it.michele.sveglia.10401.png",
+      "icon": "it.michele.sveglia.10500.png",
       "packageName": "it.michele.sveglia",
-      "lastUpdated": 1793814226000
+      "lastUpdated": 1796395160000
     },
     {
       "authorName": "Michele",
@@ -69,7 +69,7 @@
         "Multimedia",
         "Internet"
       ],
-      "suggestedVersionCode": "2203000",
+      "suggestedVersionCode": "2204000",
       "description": "Ascolta le tue webradio dal telefono e in auto con Android Auto. WebRadioDroid nasce da Transistor\n(Y20K, licenza MIT) e aggiunge loghi delle stazioni in Android Auto, preferiti, nomi personalizzati\ne un timer di spegnimento pi\u00f9 comodo.\n\nFunzioni principali:\n* ricerca delle stazioni nell'archivio radio-browser.info oppure aggiunta di un link di streaming\n* loghi delle stazioni cercati in automatico sul web quando mancano\n* tieni premuto su una stazione per fissarla in cima ai preferiti o darle un nome a tuo piacere\n* timer di spegnimento con scelta rapida della durata: allo scadere l'app si chiude del tutto, per risparmiare batteria\n* notifica con barra di avanzamento per ogni brano e cambio stazione con i tasti avanti e indietro\n* tema arancione\n\nNessuna pubblicit\u00e0 e nessun tracciamento.",
       "issueTracker": "https://github.com/thamichele/webradiodroid/issues",
       "license": "MIT",
@@ -79,7 +79,7 @@
       "webSite": "https://github.com/thamichele/webradiodroid",
       "added": 1793433162000,
       "packageName": "io.github.thamichele.webradiodroid",
-      "lastUpdated": 1793904327000
+      "lastUpdated": 1796395159000
     },
     {
       "authorName": "Michele",
@@ -87,7 +87,7 @@
         "Connectivity",
         "System"
       ],
-      "suggestedVersionCode": "20400",
+      "suggestedVersionCode": "20500",
       "description": "Controlla un tunnel dell'app WireGuard ufficiale: lo spegne quando sei collegato a una delle reti WiFi\no dei dispositivi Bluetooth scelti, oppure ad Android Auto, e lo riaccende negli altri casi.\n\nRichiede l'app WireGuard con l'opzione \"Consenti app di controllo remoto\" attiva.",
       "issueTracker": "https://github.com/thamichele/wgswitch/issues",
       "license": "Proprietary",
@@ -95,9 +95,9 @@
       "sourceCode": "https://github.com/thamichele/wgswitch",
       "summary": "Spegne e riaccende il tunnel WireGuard in base a WiFi, Bluetooth e Android Auto",
       "added": 1793433163000,
-      "icon": "it.michele.wgswitch.20400.png",
+      "icon": "it.michele.wgswitch.20500.png",
       "packageName": "it.michele.wgswitch",
-      "lastUpdated": 1793988625000
+      "lastUpdated": 1796395159000
     }
   ],
   "packages": {
@@ -563,6 +563,66 @@
     ],
     "io.github.thamichele.webradiodroid": [
       {
+        "added": 1796395159000,
+        "apkName": "io.github.thamichele.webradiodroid_2204000.apk",
+        "hash": "8757e86dc9a1a918aeb65443462fdec170f3934221c8312ef22e8aa9a3ad571d",
+        "hashType": "sha256",
+        "minSdkVersion": 25,
+        "packageName": "io.github.thamichele.webradiodroid",
+        "sig": "f5c6313cad11625467121d0206ed111a",
+        "signer": "6f57e29c9299491823e19da5e688175f622ae14a404b7fbb2f429042214005b0",
+        "size": 3606735,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "androidx.car.app.MEDIA_TEMPLATES",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "io.github.thamichele.webradiodroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 2204000,
+        "versionName": "2.4.0"
+      },
+      {
         "added": 1793904327000,
         "apkName": "io.github.thamichele.webradiodroid_2203000.apk",
         "hash": "bbcce3036fe9c612759c020a990aa72548ff5d080409e55feec93d331675c127",
@@ -681,19 +741,33 @@
         ],
         "versionCode": 2202000,
         "versionName": "2.2.0"
-      },
+      }
+    ],
+    "it.michele.sveglia": [
       {
-        "added": 1793726689000,
-        "apkName": "io.github.thamichele.webradiodroid_2201000.apk",
-        "hash": "2afe23d6d35f7c9e23b02307b96de2b824f20f57542b5a148010bf365a766367",
+        "added": 1796395160000,
+        "apkName": "sveglia-1.5.0.apk",
+        "hash": "78d32251f29df7e27042b33c52a5298b5e84750741f482acdedba22301998974",
         "hashType": "sha256",
-        "minSdkVersion": 25,
-        "packageName": "io.github.thamichele.webradiodroid",
-        "sig": "f5c6313cad11625467121d0206ed111a",
-        "signer": "6f57e29c9299491823e19da5e688175f622ae14a404b7fbb2f429042214005b0",
-        "size": 3589282,
-        "targetSdkVersion": 37,
+        "minSdkVersion": 33,
+        "packageName": "it.michele.sveglia",
+        "sig": "ad6d05dea4be9ea1eb58f3f6ddd6b951",
+        "signer": "be7bf46d0327ed4ffa40d81b7e484c98201dcd50cee414b8fffe1080e401f82e",
+        "size": 88140,
+        "targetSdkVersion": 34,
         "uses-permission": [
+          [
+            "android.permission.USE_EXACT_ALARM",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.USE_FULL_SCREEN_INTENT",
+            null
+          ],
           [
             "android.permission.FOREGROUND_SERVICE",
             null
@@ -703,47 +777,17 @@
             null
           ],
           [
-            "android.permission.INTERNET",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
             null
           ],
           [
             "android.permission.WAKE_LOCK",
             null
-          ],
-          [
-            "android.permission.ACCESS_WIFI_STATE",
-            null
-          ],
-          [
-            "android.permission.ACCESS_NETWORK_STATE",
-            null
-          ],
-          [
-            "android.permission.READ_EXTERNAL_STORAGE",
-            null
-          ],
-          [
-            "android.permission.VIBRATE",
-            null
-          ],
-          [
-            "androidx.car.app.MEDIA_TEMPLATES",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "io.github.thamichele.webradiodroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-            null
           ]
         ],
-        "versionCode": 2201000,
-        "versionName": "2.1.0"
-      }
-    ],
-    "it.michele.sveglia": [
+        "versionCode": 10500,
+        "versionName": "1.5.0"
+      },
       {
         "added": 1793814226000,
         "apkName": "sveglia-1.4.1.apk",
@@ -831,29 +875,47 @@
         ],
         "versionCode": 10400,
         "versionName": "1.4.0"
-      },
+      }
+    ],
+    "it.michele.wgswitch": [
       {
-        "added": 1793695868000,
-        "apkName": "sveglia-1.3.1.apk",
-        "hash": "89d9ca18503cf9d5f956a8703e65b92ebb30e159e0c4ded70599d4c668fafba0",
+        "added": 1796395159000,
+        "apkName": "it.michele.wgswitch_20500.apk",
+        "hash": "cd055096a6fabbba2a856add7464560f5e4b9fe15ec266c35e2ec5dd7b5a6480",
         "hashType": "sha256",
         "minSdkVersion": 33,
-        "packageName": "it.michele.sveglia",
-        "sig": "ad6d05dea4be9ea1eb58f3f6ddd6b951",
-        "signer": "be7bf46d0327ed4ffa40d81b7e484c98201dcd50cee414b8fffe1080e401f82e",
-        "size": 70764,
+        "packageName": "it.michele.wgswitch",
+        "sig": "5b915cafe721845fa834569b132dbc07",
+        "signer": "23234767bec703550d705d3cd819d578832a2a1c7f9cebef15784125dac5caa0",
+        "size": 83843,
         "targetSdkVersion": 34,
         "uses-permission": [
           [
-            "android.permission.USE_EXACT_ALARM",
+            "android.permission.ACCESS_NETWORK_STATE",
             null
           ],
           [
-            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.INTERNET",
             null
           ],
           [
-            "android.permission.USE_FULL_SCREEN_INTENT",
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_FINE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_BACKGROUND_LOCATION",
+            null
+          ],
+          [
+            "android.permission.BLUETOOTH_CONNECT",
             null
           ],
           [
@@ -861,7 +923,11 @@
             null
           ],
           [
-            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
             null
           ],
           [
@@ -869,15 +935,17 @@
             null
           ],
           [
-            "android.permission.WAKE_LOCK",
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "com.wireguard.android.permission.CONTROL_TUNNELS",
             null
           ]
         ],
-        "versionCode": 10301,
-        "versionName": "1.3.1"
-      }
-    ],
-    "it.michele.wgswitch": [
+        "versionCode": 20500,
+        "versionName": "2.5.0"
+      },
       {
         "added": 1793988625000,
         "apkName": "it.michele.wgswitch_20400.apk",
@@ -1009,70 +1077,6 @@
         ],
         "versionCode": 20302,
         "versionName": "2.3.2"
-      },
-      {
-        "added": 1793802345000,
-        "apkName": "it.michele.wgswitch_20101.apk",
-        "hash": "b2a19efdd2d4ef71c3135869a391b752ed8d853eb0d76606a711fe285aac450f",
-        "hashType": "sha256",
-        "minSdkVersion": 33,
-        "packageName": "it.michele.wgswitch",
-        "sig": "5b915cafe721845fa834569b132dbc07",
-        "signer": "23234767bec703550d705d3cd819d578832a2a1c7f9cebef15784125dac5caa0",
-        "size": 58326,
-        "targetSdkVersion": 34,
-        "uses-permission": [
-          [
-            "android.permission.ACCESS_NETWORK_STATE",
-            null
-          ],
-          [
-            "android.permission.ACCESS_WIFI_STATE",
-            null
-          ],
-          [
-            "android.permission.ACCESS_COARSE_LOCATION",
-            null
-          ],
-          [
-            "android.permission.ACCESS_FINE_LOCATION",
-            null
-          ],
-          [
-            "android.permission.ACCESS_BACKGROUND_LOCATION",
-            null
-          ],
-          [
-            "android.permission.BLUETOOTH_CONNECT",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE",
-            null
-          ],
-          [
-            "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
-            null
-          ],
-          [
-            "android.permission.POST_NOTIFICATIONS",
-            null
-          ],
-          [
-            "android.permission.RECEIVE_BOOT_COMPLETED",
-            null
-          ],
-          [
-            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
-            null
-          ],
-          [
-            "com.wireguard.android.permission.CONTROL_TUNNELS",
-            null
-          ]
-        ],
-        "versionCode": 20101,
-        "versionName": "2.1.1"
       }
     ]
   }

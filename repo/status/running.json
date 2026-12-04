@@ -8,15 +8,18 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1796370988085,
+  "endTimestamp": 1796395178210,
   "failedBuilds": {},
   "fdroiddata": {
-    "commitId": "18f986d8dbac9d8d20f2cf01e7b686a7b250b2fe",
+    "commitId": "b7c37d90d53791eb041ddd56d4135d09543c5dbe",
     "isDirty": false,
     "modifiedFiles": [],
     "untrackedFiles": [
       "config.yml",
-      "icon.png"
+      "icon.png",
+      "repo/io.github.thamichele.webradiodroid_2204000.apk",
+      "repo/it.michele.wgswitch_20500.apk",
+      "repo/sveglia-1.5.0.apk"
     ]
   },
   "jarsigner": "/usr/bin/jarsigner",
@@ -43,17 +46,17 @@
     "it.michele.wgswitch"
   ],
   "stages": {
-    "archive_old_apks archive": 1796370982816,
-    "delete_disabled_builds": 1796370967550,
-    "index.make archive": 1796370982817,
-    "index.make repo": 1796370985759,
-    "prepare_apps archive": 1796370982817,
-    "prepare_apps repo": 1796370985758,
-    "process_apks": 1796370967550,
-    "read_added_date_from_all_apks": 1796370982816,
-    "remove_apks": 1796370972834,
-    "scan_repo_files": 1796370972833
+    "archive_old_apks archive": 1796395172522,
+    "delete_disabled_builds": 1796395155647,
+    "index.make archive": 1796395172524,
+    "index.make repo": 1796395175678,
+    "prepare_apps archive": 1796395172523,
+    "prepare_apps repo": 1796395175677,
+    "process_apks": 1796395155647,
+    "read_added_date_from_all_apks": 1796395172521,
+    "remove_apks": 1796395160400,
+    "scan_repo_files": 1796395160399
   },
-  "startTimestamp": 1796370966000,
+  "startTimestamp": 1796395153000,
   "subcommand": "update"
 }

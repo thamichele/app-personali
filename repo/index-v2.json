@@ -14,7 +14,7 @@
       }
     },
     "address": "https://raw.githubusercontent.com/thamichele/app-personali/fdroid/repo",
-    "timestamp": 1796370985000,
+    "timestamp": 1796395175000,
     "categories": {
       "Connectivity": {
         "name": {
@@ -523,7 +523,7 @@
           "Internet"
         ],
         "issueTracker": "https://github.com/thamichele/webradiodroid/issues",
-        "lastUpdated": 1793904327000,
+        "lastUpdated": 1796395159000,
         "license": "MIT",
         "sourceCode": "https://github.com/thamichele/webradiodroid",
         "webSite": "https://github.com/thamichele/webradiodroid",
@@ -540,6 +540,62 @@
         "preferredSigner": "6f57e29c9299491823e19da5e688175f622ae14a404b7fbb2f429042214005b0"
       },
       "versions": {
+        "8757e86dc9a1a918aeb65443462fdec170f3934221c8312ef22e8aa9a3ad571d": {
+          "added": 1796395159000,
+          "file": {
+            "name": "/io.github.thamichele.webradiodroid_2204000.apk",
+            "sha256": "8757e86dc9a1a918aeb65443462fdec170f3934221c8312ef22e8aa9a3ad571d",
+            "size": 3606735
+          },
+          "manifest": {
+            "versionName": "2.4.0",
+            "versionCode": 2204000,
+            "usesSdk": {
+              "minSdkVersion": 25,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "6f57e29c9299491823e19da5e688175f622ae14a404b7fbb2f429042214005b0"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "androidx.car.app.MEDIA_TEMPLATES"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "io.github.thamichele.webradiodroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
         "bbcce3036fe9c612759c020a990aa72548ff5d080409e55feec93d331675c127": {
           "added": 1793904327000,
           "file": {
@@ -651,62 +707,6 @@
               }
             ]
           }
-        },
-        "2afe23d6d35f7c9e23b02307b96de2b824f20f57542b5a148010bf365a766367": {
-          "added": 1793726689000,
-          "file": {
-            "name": "/io.github.thamichele.webradiodroid_2201000.apk",
-            "sha256": "2afe23d6d35f7c9e23b02307b96de2b824f20f57542b5a148010bf365a766367",
-            "size": 3589282
-          },
-          "manifest": {
-            "versionName": "2.1.0",
-            "versionCode": 2201000,
-            "usesSdk": {
-              "minSdkVersion": 25,
-              "targetSdkVersion": 37
-            },
-            "signer": {
-              "sha256": [
-                "6f57e29c9299491823e19da5e688175f622ae14a404b7fbb2f429042214005b0"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
-              },
-              {
-                "name": "android.permission.INTERNET"
-              },
-              {
-                "name": "android.permission.WAKE_LOCK"
-              },
-              {
-                "name": "android.permission.ACCESS_WIFI_STATE"
-              },
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
-              {
-                "name": "android.permission.READ_EXTERNAL_STORAGE"
-              },
-              {
-                "name": "android.permission.VIBRATE"
-              },
-              {
-                "name": "androidx.car.app.MEDIA_TEMPLATES"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "io.github.thamichele.webradiodroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-              }
-            ]
-          }
         }
       }
     },
@@ -718,7 +718,7 @@
           "Multimedia"
         ],
         "issueTracker": "https://github.com/thamichele/app-personali/issues",
-        "lastUpdated": 1793814226000,
+        "lastUpdated": 1796395160000,
         "license": "Proprietary",
         "sourceCode": "https://github.com/thamichele/app-personali/tree/main/apps/sveglia",
         "authorName": "Michele",
@@ -733,14 +733,58 @@
         },
         "icon": {
           "en-US": {
-            "name": "/icons/it.michele.sveglia.10401.png",
-            "sha256": "d012e4942ad30de50a5d6c40d8db0db7cbf7a822f98799dd7b2e8e4f5bb033b2",
-            "size": 1789
+            "name": "/icons/it.michele.sveglia.10500.png",
+            "sha256": "409ab767333d6c8ff3ce0ff318b490e78d113f3287cdacfae568a056777c9d4f",
+            "size": 1624
           }
         },
         "preferredSigner": "be7bf46d0327ed4ffa40d81b7e484c98201dcd50cee414b8fffe1080e401f82e"
       },
       "versions": {
+        "78d32251f29df7e27042b33c52a5298b5e84750741f482acdedba22301998974": {
+          "added": 1796395160000,
+          "file": {
+            "name": "/sveglia-1.5.0.apk",
+            "sha256": "78d32251f29df7e27042b33c52a5298b5e84750741f482acdedba22301998974",
+            "size": 88140
+          },
+          "manifest": {
+            "versionName": "1.5.0",
+            "versionCode": 10500,
+            "usesSdk": {
+              "minSdkVersion": 33,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "be7bf46d0327ed4ffa40d81b7e484c98201dcd50cee414b8fffe1080e401f82e"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.USE_FULL_SCREEN_INTENT"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              }
+            ]
+          }
+        },
         "9ea54b8a04acc8a26dfd55a335feeb16a17b10ecbc127f0a65e9e24de0be982b": {
           "added": 1793814226000,
           "file": {
@@ -828,50 +872,6 @@
               }
             ]
           }
-        },
-        "89d9ca18503cf9d5f956a8703e65b92ebb30e159e0c4ded70599d4c668fafba0": {
-          "added": 1793695868000,
-          "file": {
-            "name": "/sveglia-1.3.1.apk",
-            "sha256": "89d9ca18503cf9d5f956a8703e65b92ebb30e159e0c4ded70599d4c668fafba0",
-            "size": 70764
-          },
-          "manifest": {
-            "versionName": "1.3.1",
-            "versionCode": 10301,
-            "usesSdk": {
-              "minSdkVersion": 33,
-              "targetSdkVersion": 34
-            },
-            "signer": {
-              "sha256": [
-                "be7bf46d0327ed4ffa40d81b7e484c98201dcd50cee414b8fffe1080e401f82e"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.USE_EXACT_ALARM"
-              },
-              {
-                "name": "android.permission.POST_NOTIFICATIONS"
-              },
-              {
-                "name": "android.permission.USE_FULL_SCREEN_INTENT"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "android.permission.WAKE_LOCK"
-              }
-            ]
-          }
         }
       }
     },
@@ -883,7 +883,7 @@
           "System"
         ],
         "issueTracker": "https://github.com/thamichele/wgswitch/issues",
-        "lastUpdated": 1793988625000,
+        "lastUpdated": 1796395159000,
         "license": "Proprietary",
         "sourceCode": "https://github.com/thamichele/wgswitch",
         "authorName": "Michele",
@@ -898,7 +898,7 @@
         },
         "icon": {
           "en-US": {
-            "name": "/icons/it.michele.wgswitch.20400.png",
+            "name": "/icons/it.michele.wgswitch.20500.png",
             "sha256": "82d703e4bcb2e9073ea439acfeb920e962059d10bfd41977b1d0c3a7729f99be",
             "size": 1233
           }
@@ -906,6 +906,68 @@
         "preferredSigner": "23234767bec703550d705d3cd819d578832a2a1c7f9cebef15784125dac5caa0"
       },
       "versions": {
+        "cd055096a6fabbba2a856add7464560f5e4b9fe15ec266c35e2ec5dd7b5a6480": {
+          "added": 1796395159000,
+          "file": {
+            "name": "/it.michele.wgswitch_20500.apk",
+            "sha256": "cd055096a6fabbba2a856add7464560f5e4b9fe15ec266c35e2ec5dd7b5a6480",
+            "size": 83843
+          },
+          "manifest": {
+            "versionName": "2.5.0",
+            "versionCode": 20500,
+            "usesSdk": {
+              "minSdkVersion": 33,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "23234767bec703550d705d3cd819d578832a2a1c7f9cebef15784125dac5caa0"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "com.wireguard.android.permission.CONTROL_TUNNELS"
+              }
+            ]
+          }
+        },
         "259a9b09b4cf4bce95d069ca5ace99a7bd222567704fff93cd00a7618d171f52": {
           "added": 1793988625000,
           "file": {
@@ -978,65 +1040,6 @@
           "manifest": {
             "versionName": "2.3.2",
             "versionCode": 20302,
-            "usesSdk": {
-              "minSdkVersion": 33,
-              "targetSdkVersion": 34
-            },
-            "signer": {
-              "sha256": [
-                "23234767bec703550d705d3cd819d578832a2a1c7f9cebef15784125dac5caa0"
-              ]
-            },
-            "usesPermission": [
-              {
-                "name": "android.permission.ACCESS_NETWORK_STATE"
-              },
-              {
-                "name": "android.permission.ACCESS_WIFI_STATE"
-              },
-              {
-                "name": "android.permission.ACCESS_COARSE_LOCATION"
-              },
-              {
-                "name": "android.permission.ACCESS_FINE_LOCATION"
-              },
-              {
-                "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
-              },
-              {
-                "name": "android.permission.BLUETOOTH_CONNECT"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE"
-              },
-              {
-                "name": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
-              },
-              {
-                "name": "android.permission.POST_NOTIFICATIONS"
-              },
-              {
-                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
-              },
-              {
-                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-              },
-              {
-                "name": "com.wireguard.android.permission.CONTROL_TUNNELS"
-              }
-            ]
-          }
-        },
-        "b2a19efdd2d4ef71c3135869a391b752ed8d853eb0d76606a711fe285aac450f": {
-          "added": 1793802345000,
-          "file": {
-            "name": "/it.michele.wgswitch_20101.apk",
-            "sha256": "b2a19efdd2d4ef71c3135869a391b752ed8d853eb0d76606a711fe285aac450f",
-            "size": 58326
-          },
-          "manifest": {
-            "versionName": "2.1.1",
-            "versionCode": 20101,
             "usesSdk": {
               "minSdkVersion": 33,
               "targetSdkVersion": 34
