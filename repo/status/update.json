@@ -8,15 +8,16 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1798714259328,
+  "endTimestamp": 1798724995020,
   "failedBuilds": {},
   "fdroiddata": {
-    "commitId": "225cba8aab340d4c9da5e34553cb08fa672d41c6",
+    "commitId": "253a03c1ef8fcd34be16fb04c63920f28a84250d",
     "isDirty": false,
     "modifiedFiles": [],
     "untrackedFiles": [
       "config.yml",
-      "icon.png"
+      "icon.png",
+      "repo/io.github.thamichele.smbcommander_1031003.apk"
     ]
   },
   "jarsigner": "/usr/bin/jarsigner",
@@ -43,17 +44,17 @@
     "it.michele.wgswitch"
   ],
   "stages": {
-    "archive_old_apks archive": 1798714254038,
-    "delete_disabled_builds": 1798714237760,
-    "index.make archive": 1798714254039,
-    "index.make repo": 1798714256998,
-    "prepare_apps archive": 1798714254039,
-    "prepare_apps repo": 1798714256997,
-    "process_apks": 1798714237765,
-    "read_added_date_from_all_apks": 1798714254037,
-    "remove_apks": 1798714242016,
-    "scan_repo_files": 1798714242015
+    "archive_old_apks archive": 1798724988118,
+    "delete_disabled_builds": 1798724963652,
+    "index.make archive": 1798724988120,
+    "index.make repo": 1798724991486,
+    "prepare_apps archive": 1798724988119,
+    "prepare_apps repo": 1798724991485,
+    "process_apks": 1798724963652,
+    "read_added_date_from_all_apks": 1798724988117,
+    "remove_apks": 1798724969739,
+    "scan_repo_files": 1798724969738
   },
-  "startTimestamp": 1798714236000,
+  "startTimestamp": 1798724962000,
   "subcommand": "update"
 }
